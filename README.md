@@ -141,3 +141,16 @@ The `reports/` folder contains the final report, project summary, findings workb
 
 ## Project status
 Core extraction, cleaning, validation, MySQL loading, SQL analysis, and the Streamlit dashboard have been completed. Final documentation and repository preparation are in progress.
+
+## Dashboard Screenshots
+
+URBAN PULSE includes six interactive dashboard pages:
+
+1. **Overview** – Key performance indicators and complaint summary.
+2. **Demand Patterns** – Complaint trends by weekday and hour.
+3. **Agency & Status** – Agency workload and complaint status.
+4. **Resolution Analysis** – Resolution time and closure analysis.
+5. **Geography & Data Quality** – Geographic distribution and data quality.
+6. **Records & Downloads** – Filtered complaint records and data export.
+
+Explore the screenshots in the [`reports/URBAN_PULSE_Dashboard_Screenshots/`](reports/URBAN_PULSE_Dashboard_Screenshots/) folder.
