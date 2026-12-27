@@ -43,9 +43,8 @@ URBAN_PULSE/
 ├── dashboard/
 │   └── urban_pulse_dashboard.py
 ├── data/
-│   ├── raw/
-│   └── cleaned/
-│       └── urban_pulse_cleaned_latest.csv
+│   ├── raw/       # Generated locally by the extraction script
+│   └── cleaned/   # Generated locally by the cleaning script
 ├── reports/
 │   ├── URBAN_PULSE_Final_Project_Report.docx
 │   ├── URBAN_PULSE_Project_Summary.pdf
@@ -64,10 +63,17 @@ URBAN_PULSE/
 
 Do not commit passwords, private credentials, or large raw datasets unless you have checked the applicable data-use and repository-size requirements. If your project files have different names, update this structure to match the actual repository.
 
-## Setup
 
-### 1. Create and activate a virtual environment
-From the project root in Windows PowerShell:
+## Setup Instructions
+
+### 1. Clone the repository
+
+```powershell
+git clone https://github.com/selvakumar18496-droid/URBAN_PULSE.git
+cd URBAN_PULSE
+```
+
+### 2. Create and activate a virtual environment
 
 ```powershell
 python -m venv venv
@@ -75,45 +81,37 @@ Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
 .\venv\Scripts\Activate.ps1
 ```
 
-### 2. Install dependencies
+### 3. Install dependencies
 
 ```powershell
 python -m pip install --upgrade pip
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
 ```
 
-### 3. Configure the MySQL password securely
-Set the password in the current PowerShell session. Replace the placeholder locally; do not share the password or put it in source code.
+### 4. Configure MySQL
+
+Set your MySQL password as an environment variable:
 
 ```powershell
 $env:URBANPULSE_DB_PASSWORD="YOUR_MYSQL_PASSWORD"
 ```
 
-The Python database scripts should read this value using `os.getenv("URBANPULSE_DB_PASSWORD")`. Configure the MySQL database, user, host, and schema according to your local setup.
+Replace `YOUR_MYSQL_PASSWORD` with your own MySQL password. Do not publish it on GitHub.
 
-### 4. Dataset availability
-
-The raw and cleaned CSV datasets are not included in this GitHub repository to keep the repository lightweight. You can generate the datasets locally using the extraction and cleaning scripts below.
-
-The project retrieves public NYC 311 service-request data through the NYC Open Data API. Internet access is required for data extraction.
-
-### 5. Prepare the data
-Run the extraction and cleaning scripts from the project root when you need to refresh the dataset:
+### 5. Extract and clean the dataset
 
 ```powershell
 python scripts/extract_data.py
 python scripts/clean_data.py
 ```
 
-Confirm that the cleaned CSV expected by the dashboard exists at `data/cleaned/urban_pulse_cleaned_latest.csv`.
-
-### 6. Run the dashboard
+### 6. Run the Streamlit dashboard
 
 ```powershell
 python -m streamlit run dashboard/urban_pulse_dashboard.py
 ```
 
-Streamlit will print a local URL in the terminal. Open that URL in your browser.
+**Note:** MySQL configuration and database import may also be required for the database-related features. The dataset CSV files are generated locally and are not included in the GitHub repository.
 
 ## Dashboard pages
 1. **Overview** — leading complaint types, borough distribution, daily trend, and summary.
@@ -145,8 +143,17 @@ The `reports/` folder contains the final report, project summary, findings workb
 - Review data licensing, privacy, and repository-size limits before publishing raw or cleaned data.
 - Use environment variables or a local secrets file excluded by `.gitignore` for credentials.
 
-## Project status
-Core extraction, cleaning, validation, MySQL loading, SQL analysis, and the Streamlit dashboard have been completed. Final documentation and repository preparation are in progress.
+## Project Status
+
+Core development completed:
+
+- Data extraction and cleaning
+- Data validation and exploratory data analysis (EDA)
+- MySQL database integration
+- SQL analysis
+- Interactive Streamlit dashboard
+- Final project documentation
+- GitHub repository publication
 
 ## Dashboard Screenshots
 
