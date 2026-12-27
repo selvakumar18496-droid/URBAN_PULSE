@@ -91,7 +91,13 @@ $env:URBANPULSE_DB_PASSWORD="YOUR_MYSQL_PASSWORD"
 
 The Python database scripts should read this value using `os.getenv("URBANPULSE_DB_PASSWORD")`. Configure the MySQL database, user, host, and schema according to your local setup.
 
-### 4. Prepare the data
+### 4. Dataset availability
+
+The raw and cleaned CSV datasets are not included in this GitHub repository to keep the repository lightweight. You can generate the datasets locally using the extraction and cleaning scripts below.
+
+The project retrieves public NYC 311 service-request data through the NYC Open Data API. Internet access is required for data extraction.
+
+### 5. Prepare the data
 Run the extraction and cleaning scripts from the project root when you need to refresh the dataset:
 
 ```powershell
@@ -101,7 +107,7 @@ python scripts/clean_data.py
 
 Confirm that the cleaned CSV expected by the dashboard exists at `data/cleaned/urban_pulse_cleaned_latest.csv`.
 
-### 5. Run the dashboard
+### 6. Run the dashboard
 
 ```powershell
 python -m streamlit run dashboard/urban_pulse_dashboard.py
