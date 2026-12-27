@@ -1,4 +1,7 @@
 pandas
+numpy
 requests
 mysql-connector-python
 streamlit
+matplotlib
+seaborn
