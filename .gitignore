@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyd
+.pytest_cache/
+.mypy_cache/
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Secrets and local environment
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Local editor / OS files
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Logs and temporary files
+*.log
+*.tmp
+
+# Optional: uncomment if datasets are too large or not approved for publication
+# data/raw/
+# data/cleaned/*.csv
+
+# Project datasets (regenerate using scripts)
+data/raw/*.csv
+data/cleaned/*.csv
