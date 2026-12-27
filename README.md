@@ -134,6 +134,52 @@ Sidebar filters allow exploration by borough, complaint type, and creation-date 
 ## SQL analysis
 SQL scripts are stored in the `sql/` folder and can be opened and executed using MySQL Workbench after configuring the `urban_pulse` database and loading the cleaned dataset into the expected table. Check the table names and column names in your local SQL scripts before running queries against a newly created database.
 
+
+## Analyst Investigations
+
+URBAN PULSE includes 15 core analyst investigations covering complaint demand, agency workload, resolution performance and geographic patterns.
+
+1. Total distinct request volume
+2. Top 10 complaint categories by count
+3. Agency workload distribution
+4. Request volume by borough
+5. Monthly request trend
+6. Demand by weekday and hour
+7. Recorded request status distribution
+8. Descriptive statistics for resolution durations
+9. Median resolution duration by complaint category
+10. Median resolution duration by agency
+11. IQR-based outlier investigation
+12. Resolution-time skewness and distribution
+13. Geographic complaint concentration
+14. Recorded closure-rate comparison
+15. High-volume categories with long median resolution duration
+
+### Detailed Findings Report
+
+See the [URBAN PULSE Analyst Findings Report](reports/URBAN_PULSE_Analyst_Findings.md).
+
+### Additional Analysis Scripts
+
+The following Python scripts support the investigations:
+
+- `scripts/resolution_descriptive_stats.py`
+- `scripts/median_resolution_by_category.py`
+- `scripts/median_resolution_by_agency.py`
+- `scripts/resolution_iqr_outliers.py`
+- `scripts/resolution_distribution_analysis.py`
+- `scripts/high_volume_slow_resolution.py`
+- `scripts/validate_analyst_report.py`
+
+### Generated Analysis Charts
+
+- `reports/resolution_time_distribution.png`
+- `reports/resolution_time_boxplot.png`
+- `reports/high_volume_slow_resolution.png`
+
+**Note:** Analysis CSV outputs are generated locally and are not included in the GitHub repository.
+
+
 ## Reports and evidence
 The `reports/` folder contains the final report, project summary, findings workbook, and dashboard screenshots. The screenshots document the working dashboard pages; they do not replace the source code or database implementation.
 
